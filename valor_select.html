@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2: Mostrar el valor seleccionado en un select dinámicamente</title>
+</head>
+<body>
+    <label for="frutas">Elige una fruta:</label>
+    <select id="frutas">
+        <option>Manzana</option>
+        <option>Plátano</option>
+        <option>Naranja</option>
+        <option>Uva</option>
+        <option>Fresa</option>
+    </select>
+
+    <div id="resultado" style="margin-top:10px; font-weight:bold;"></div>
+
+    <script>
+        const select = document.getElementById("frutas");
+        const resultado = document.getElementById("resultado");
+
+        select.onchange = function() {
+            const valor = select.value;
+            const indice = select.selectedIndex + 1;
+            resultado.textContent = `Has seleccionado: ${valor} (Opción nº ${indice})`;
+        };
+    </script>
+</body>
+</html>

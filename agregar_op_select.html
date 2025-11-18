@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3: Agregar una nueva opción a un select dinámicamente</title>
+</head>
+<body>
+    <label for="miSelect">Selecciona un elemento:</label>
+    <select id="miSelect">
+        <option>Elemento 1</option>
+        <option>Elemento 2</option>
+    </select>
+
+    <br><br>
+
+    <input type="text" id="nuevaOpcion" placeholder="Escribe nueva opción">
+    <button id="agregarBtn">Agregar opción</button>
+
+    <script>
+        const select = document.getElementById("miSelect");
+        const input = document.getElementById("nuevaOpcion");
+        const boton = document.getElementById("agregarBtn");
+
+        boton.onclick = function() {
+            const texto = input.value.trim();
+            if (texto !== "") {
+                const nueva = document.createElement("option");
+                nueva.text = texto;
+                select.appendChild(nueva);
+                input.value = ""; 
+                input.focus();  
+            } else {
+                alert("Por favor escribe un texto para la nueva opción.");
+                input.focus();
+            }
+        };
+    </script>
+</body>
+</html>

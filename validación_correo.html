@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1: Validación de correo con focus/blur</title>
+    <style>
+        #mensaje {
+            color: red;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <label for="correo">Correo electrónico:</label>
+        <input type="text" id="correo">
+        <div id="mensaje"></div>
+    </form>
+
+    <script>
+        const correo = document.getElementById("correo");
+        const mensaje = document.getElementById("mensaje");
+
+        correo.addEventListener("blur", function() {
+            if (!correo.value.includes("@")) {
+                correo.style.border = "2px solid red";
+                mensaje.textContent = "El correo no es válido. Debe contener '@'.";
+                correo.focus();
+            } else {
+                correo.style.border = "";
+                mensaje.textContent = "";
+            }
+        });
+    </script>
+</body>
+</html>
